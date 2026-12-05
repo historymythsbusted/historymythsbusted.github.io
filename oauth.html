@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Connecting… | History Myths, Busted</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Meta requires an https sign-in return address. This page only hands the one-time sign-in result to the
+       creator's own computer (the Video Studio app on 127.0.0.1:8765); it stores and sends nothing anywhere else. -->
+  <main>
+    <h1 style="font-size:40px">Connecting…</h1>
+    <p id="msg">Passing the sign-in to the Video Studio app on this computer.</p>
+  </main>
+  <script>
+    const q = location.search || "";
+    if (/[?&](code|error)=/.test(q)) {
+      location.replace("http://localhost:8765/oauth/meta/callback" + q);
+    } else {
+      document.getElementById("msg").textContent = "Nothing to pass on. You can close this tab.";
+    }
+  </script>
+</body>
+</html>
