@@ -1,0 +1,91 @@
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap");
+
+:root {
+  --ink: #241726;
+  --red: #b8323a;
+  --peach: #ffd9a8;
+  --orange: #f59a5c;
+  --paper: #fff8ee;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Archivo, "Helvetica Neue", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+a { color: var(--red); text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+.hero {
+  background: repeating-conic-gradient(from 0deg at 50% 100%, var(--peach) 0deg 7.5deg, #ffcf96 7.5deg 15deg);
+  border-bottom: 6px solid var(--ink);
+  padding: 56px 24px 0;
+  text-align: center;
+}
+
+.hero img {
+  display: block;
+  width: 220px;
+  height: 220px;
+  margin: 0 auto -6px;
+  border-radius: 50%;
+  border: 6px solid var(--ink);
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0;
+  object-fit: cover;
+}
+
+h1 {
+  font-family: Anton, Impact, sans-serif;
+  font-weight: 400;
+  font-size: clamp(48px, 9vw, 96px);
+  line-height: 0.95;
+  text-transform: uppercase;
+  margin: 0 0 28px;
+  letter-spacing: 1px;
+}
+h1 span { color: var(--red); }
+
+h2 {
+  font-family: Anton, Impact, sans-serif;
+  font-weight: 400;
+  font-size: 32px;
+  text-transform: uppercase;
+  margin: 40px 0 8px;
+}
+
+main { max-width: 68ch; margin: 0 auto; padding: 32px 24px 64px; }
+
+.lede { font-size: 22px; font-weight: 600; }
+
+.links { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 8px; padding: 0; list-style: none; }
+.links a {
+  display: inline-block;
+  padding: 10px 18px;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 800;
+  text-decoration: none;
+}
+.links a:hover { background: var(--peach); }
+
+footer {
+  border-top: 2px solid var(--ink);
+  max-width: 68ch;
+  margin: 0 auto;
+  padding: 20px 24px 40px;
+  font-size: 15px;
+}
+footer a { margin-right: 18px; }
+
+.small-hero { padding: 32px 24px 28px; }
+.small-hero h1 { font-size: clamp(36px, 6vw, 56px); margin: 0; }
+.small-hero p { margin: 8px 0 0; font-weight: 600; }
