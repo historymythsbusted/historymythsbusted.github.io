@@ -16,8 +16,10 @@
   </main>
   <script>
     const q = location.search || "";
+    const state = new URLSearchParams(q).get("state") || "";
     if (/[?&](code|error)=/.test(q)) {
-      location.replace("http://localhost:8765/oauth/meta/callback" + q);
+      // the sign-in's state says which service it came from: "tt…" = TikTok, otherwise Meta (Instagram)
+      location.replace("http://localhost:8765/oauth/" + (state.startsWith("tt") ? "tiktok" : "meta") + "/callback" + q);
     } else {
       document.getElementById("msg").textContent = "Nothing to pass on. You can close this tab.";
     }
